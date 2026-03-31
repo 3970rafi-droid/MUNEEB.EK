@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Professional CV Builder | Created by MUNEEB E.K</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Serif+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', 'Noto Serif Malayalam', sans-serif; background: #050505; min-height: 100vh; color: #F5EFE7; }
+        .professional-gold { background: linear-gradient(135deg, #D4AF37 0%, #F5E7B2 50%, #B87C2E 100%); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .card-pro { background: rgba(18, 18, 24, 0.92); backdrop-filter: blur(2px); border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.8); }
+        .input-pro { background: #0F0F14; border: 1px solid #2A2A2E; transition: all 0.35s ease; color: #F0EFE7; }
+        .input-pro:focus { border-color: #D4AF37; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25); outline: none; }
+        /* Remove arrows from number inputs */
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+        /* Style for date input */
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.8) sepia(100%) saturate(500%) hue-rotate(10deg); cursor: pointer; }
+        
+        .btn-pro { background: linear-gradient(105deg, #B87C2E 0%, #D4AF37 55%, #F5E7B2 100%); transition: all 0.4s ease; }
+        .btn-pro:hover { transform: translateY(-3px); filter: brightness(1.02); }
+        .skill-tag-pro { background: linear-gradient(145deg, #1E1E28, #131318); border-left: 3px solid #D4AF37; }
+        .preview-header { background: linear-gradient(112deg, #0B0B10 0%, #181822 100%); position: relative; overflow: hidden; }
+        .golden-divider { height: 2px; background: linear-gradient(90deg, transparent, #D4AF37, #F5E7B2, #D4AF37, transparent); }
+        .page { display: none; min-height: 100vh; animation: fadeIn 0.4s ease; }
+        .page.active-page { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-dot { transition: all 0.3s; cursor: pointer; }
+        .nav-dot.active-nav { background: linear-gradient(135deg, #D4AF37, #B87C2E); transform: scale(1.2); box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+        .profile-card { background: rgba(18, 18, 24, 0.7); border: 1px solid rgba(212, 175, 55, 0.2); transition: all 0.3s; }
+        .profile-card:hover { border-color: rgba(212, 175, 55, 0.6); transform: translateY(-3px); }
+        .lang-toggle-btn { background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4); transition: all 0.3s; }
+        .lang-toggle-btn.active-lang { background: linear-gradient(135deg, #D4AF37, #B87C2E); color: #000; border-color: #D4AF37; font-weight: bold; }
+        .creator-credit { position: fixed; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 11px; color: rgba(212, 175, 55, 0.5); letter-spacing: 1px; z-index: 100; pointer-events: none; font-weight: 400; }
+        
+        #success-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease;
+        }
+        .success-box {
+            background: #121218;
+            border: 2px solid #D4AF37;
+            padding: 3rem;
+            border-radius: 2rem;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+            transform: scale(0.9);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popIn { to { transform: scale(1); } }
+        
+        @media print { .no-print { display: none !important; } .page.active-page { display: block !important; } body { background: white; } }
+    </style>
+</head>
+<body>
+    <div class="creator-credit no-print">Created by MUNEEB E.K</div>
+    
+    <div id="success-overlay" class="no-print">
+        <div class="success-box">
+            <div class="mb-6">
+                <i class="fa-solid fa-circle-check text-7xl text-green-500"></i>
+            </div>
+            <h2 id="success-msg-title" class="text-4xl font-bold professional-gold mb-2">SUCCESS</h2>
+            <p id="success-msg-sub" class="text-gray-400">Profile has been saved to your library.</p>
+        </div>
+    </div>
+
+    <div class="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-3 no-print">
+        <div class="nav-dot w-3 h-3 rounded-full bg-gray-600" data-page="0"></div>
+        <div class="nav-dot w-3 h-3 rounded-full bg-gray-600" data-page="1"></div>
+        <div class="nav-dot w-3 h-3 rounded-full bg-gray-600" data-page="2"></div>
+        <div class="nav-dot w-3 h-3 rounded-full bg-gray-600" data-page="3"></div>
+    </div>
+
+    <div id="page0" class="page active-page">
+        <div class="min-h-screen flex items-center justify-center px-5">
+            <div class="text-center z-10 max-w-3xl">
+                <div class="flex justify-center gap-4 mb-8 no-print">
+                    <button id="welcome-lang-ml" class="lang-toggle-btn px-6 py-2 rounded-full text-sm font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-language"></i> മലയാളം
+                    </button>
+                    <button id="welcome-lang-en" class="lang-toggle-btn px-6 py-2 rounded-full text-sm font-medium flex items-center gap-2 active-lang">
+                        <i class="fa-solid fa-globe"></i> English
+                    </button>
+                </div>
+                <div class="mb-8"><i class="fa-solid fa-scroll text-7xl professional-gold"></i></div>
+                <h1 id="welcome-title" class="text-6xl md:text-8xl font-bold font-['Playfair_Display'] mb-6"></h1>
+                <div class="golden-divider w-32 mx-auto my-6"></div>
+                <p id="welcome-subtitle" class="text-xl text-gray-300 mb-8 leading-relaxed"></p>
+                <button id="welcome-btn" class="btn-pro px-12 py-5 rounded-2xl text-xl font-bold text-black flex items-center gap-3 mx-auto hover:scale-105 transition">
+                    <i class="fa-regular fa-gem"></i>
+                    <span id="welcome-btn-text"></span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page1" class="page">
+        <div class="min-h-screen py-12 px-5">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 id="form-title" class="text-4xl font-bold font-['Playfair_Display'] text-white"></h2>
+                    <div class="golden-divider w-24 mx-auto mt-3"></div>
+                    <p id="form-subtitle" class="text-gray-400 mt-3"></p>
+                </div>
+                <div class="card-pro rounded-3xl p-6 md:p-10">
+                    <div class="space-y-5">
+                        <div><label id="label-name" class="block text-xs uppercase tracking-[0.2em] text-[#D4AF37] mb-2"><i class="fa-regular fa-user"></i> Full Name</label><input type="text" id="form-name" placeholder=" " class="input-pro w-full px-6 py-4 rounded-2xl"></div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label id="label-age" class="block text-xs uppercase tracking-[0.2em] text-[#D4AF37] mb-2">Age</label><input type="number" id="form-age" class="input-pro w-full px-5 py-4 rounded-2xl"></div>
+                            <div><label id="label-dob" class="block text-xs uppercase tracking-[0.2em] text-[#D4AF37] mb-2">Date of Birth</label><input type="date" id="form-dob" class="input-pro w-full px-5 py-4 rounded-2xl"></div>
+                        </div>
+                        <div><label id="label-degree" class="block text-xs uppercase tracking-[0.2em] text-[#D4AF37] mb-2"><i class="fa-solid fa-graduation-cap"></i> Education</label><input type="text" id="form-degree" placeholder="" class="input-pro w-full px-6 py-4 rounded-2xl"></div>
+                        <div><label id="label-exp" class="block text-xs uppercase tracking-[0.2em] text-[#D4AF37] mb-2"><i class="fa-solid fa-briefcase"></i> Experience</label><input type="text" id="form-exp" placeholder="" class="input-pro w-full px-6 py-4 rounded-2xl"></div>
+                        <div><label id="label-skills" class="block text-xs uppercase tracking-[0.2em] text-[#D4AF37] mb-2"><i class="fa-solid fa-code"></i> Skills</label><textarea id="form-skills" rows="2" placeholder="" class="input-pro w-full px-6 py-4 rounded-2xl resize-none"></textarea></div>
+                        <div><label id="label-phone" class="block text-xs uppercase tracking-[0.2em] text-[#D4AF37] mb-2"><i class="fa-solid fa-mobile-alt"></i> Phone</label><input type="number" id="form-phone" placeholder="" class="input-pro w-full px-6 py-4 rounded-2xl"></div>
+                        <div class="flex gap-4 pt-4">
+                            <button id="save-btn" class="btn-pro flex-1 py-4 rounded-2xl font-bold text-black flex items-center justify-center gap-2"><i class="fa-regular fa-floppy-disk"></i> <span id="save-btn-text">Save to Library</span></button>
+                            <button id="preview-btn" class="bg-white/10 border border-[#D4AF37]/40 flex-1 py-4 rounded-2xl font-bold text-white flex items-center justify-center gap-2 hover:bg-white/20"><i class="fa-regular fa-eye"></i> <span id="preview-btn-text">Preview & Continue</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="min-h-screen py-12 px-5">
+            <div class="max-w-5xl mx-auto">
+                <div class="no-print flex justify-between items-center mb-6">
+                    <button onclick="navigateToPage(1)" class="flex items-center gap-2 text-gray-400 hover:text-white"><i class="fa-solid fa-arrow-left"></i> <span id="back-edit-text">Edit Details</span></button>
+                    <button onclick="window.print()" class="bg-[#D4AF37]/20 px-5 py-2 rounded-full text-sm hover:bg-[#D4AF37]/40"><i class="fa-solid fa-print"></i> <span id="print-text">Print / PDF</span></button>
+                </div>
+                <div id="preview-card" class="card-pro rounded-[2.5rem] overflow-hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="min-h-screen py-12 px-5">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 id="library-title" class="text-4xl font-bold font-['Playfair_Display'] text-white">Biodata <span class="professional-gold">Library</span></h2>
+                    <div class="golden-divider w-24 mx-auto mt-3"></div>
+                    <p id="library-subtitle" class="text-gray-400 mt-3">All saved profiles — edit, delete, or load anytime</p>
+                </div>
+                <div class="mb-6 flex justify-between items-center flex-wrap gap-4">
+                    <button onclick="exportAllData()" class="bg-green-600/30 border border-green-500/50 px-5 py-2 rounded-xl text-sm hover:bg-green-600/50"><i class="fa-solid fa-download"></i> <span id="export-text">Export All</span></button>
+                    <button onclick="clearAllData()" class="bg-red-600/30 border border-red-500/50 px-5 py-2 rounded-xl text-sm hover:bg-red-600/50"><i class="fa-solid fa-trash-alt"></i> <span id="clear-text">Clear All Data</span></button>
+                </div>
+                <div id="storage-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'en';
+        const STORAGE_KEY = 'pro_biodata_profiles';
+
+        const translations = {
+            en: {
+                welcomeTitle: '<span class="professional-gold">Professional</span><span class="text-white"> CV Builder</span>',
+                welcomeSubtitle: 'Create your professional legacy with precision.<br>Elegant. Timeless. Professional.',
+                welcomeBtn: 'Begin Your Journey',
+                formTitle: 'Create',
+                formSubtitle: 'Fill your professional details',
+                saveBtnText: 'Save to Library',
+                previewBtnText: 'Preview & Continue',
+                backEditText: 'Edit Details',
+                printText: 'Print / PDF',
+                libraryTitle: 'Biodata Library',
+                librarySubtitle: 'All saved profiles — edit, delete, or load anytime',
+                exportText: 'Export All',
+                clearText: 'Clear All Data',
+                noSkills: 'No skills added',
+                emptyLibrary: 'No biodata saved yet',
+                successTitle: 'SUCCESS',
+                successSub: 'Profile has been saved to your library.',
+                deleteConfirm: 'Delete this biodata?',
+                clearConfirm: 'Clear all biodata? This cannot be undone.'
+            },
+            ml: {
+                welcomeTitle: '<span class="professional-gold">പ്രൊഫഷണൽ</span><span class="text-white"> CV ബിൽഡർ</span>',
+                welcomeSubtitle: 'നിങ്ങളുടെ പ്രൊഫഷണൽ ലെഗസി സൃഷ്ടിക്കുക.<br>അഴകേറിയ. കാലാതീതം. പ്രൊഫഷണൽ.',
+                welcomeBtn: 'ആരംഭിക്കുക',
+                formTitle: 'സൃഷ്ടിക്കുക',
+                formSubtitle: 'നിങ്ങളുടെ വിവരങ്ങൾ നൽകുക',
+                saveBtnText: 'ലൈബ്രറിയിൽ സേവ് ചെയ്യുക',
+                previewBtnText: 'പ്രീവ്യൂ & കണ്ടിന്യൂ',
+                backEditText: 'വിവരങ്ങൾ എഡിറ്റ് ചെയ്യുക',
+                printText: 'പ്രിന്റ് / PDF',
+                libraryTitle: 'ബയോഡാറ്റ ലൈബ്രറി',
+                librarySubtitle: 'എല്ലാ സേവ് ചെയ്ത പ്രൊഫൈലുകളും',
+                exportText: 'എല്ലാം എക്സ്പോർട്ട്',
+                clearText: 'എല്ലാ ഡാറ്റയും ക്ലിയർ',
+                noSkills: 'നൈപുണ്യങ്ങൾ ചേർത്തിട്ടില്ല',
+                emptyLibrary: 'ബയോഡാറ്റ സേവ് ചെയ്തിട്ടില്ല',
+                successTitle: 'വിജയിച്ചു',
+                successSub: 'പ്രൊഫൈൽ ലൈബ്രറിയിൽ സേവ് ചെയ്തിരിക്കുന്നു.',
+                deleteConfirm: 'ഈ ബയോഡാറ്റ ഡിലീറ്റ് ചെയ്യണോ?',
+                clearConfirm: 'എല്ലാ ബയോഡാറ്റയും ക്ലിയർ ചെയ്യണോ?'
+            }
+        };
+
+        function updateUILanguage() {
+            const t = translations[currentLang];
+            document.getElementById('welcome-title').innerHTML = t.welcomeTitle;
+            document.getElementById('welcome-subtitle').innerHTML = t.welcomeSubtitle;
+            document.getElementById('welcome-btn-text').textContent = t.welcomeBtn;
+            document.getElementById('form-title').innerHTML = `${t.formTitle} <span class="professional-gold">${currentLang === 'ml' ? 'ബയോഡാറ്റ' : 'Your Biodata'}</span>`;
+            document.getElementById('form-subtitle').textContent = t.formSubtitle;
+            document.getElementById('save-btn-text').textContent = t.saveBtnText;
+            document.getElementById('preview-btn-text').textContent = t.previewBtnText;
+            document.getElementById('back-edit-text').textContent = t.backEditText;
+            document.getElementById('print-text').textContent = t.printText;
+            document.getElementById('library-title').innerHTML = `${currentLang === 'ml' ? 'ബയോഡാറ്റ' : 'Biodata'} <span class="professional-gold">Library</span>`;
+            document.getElementById('library-subtitle').textContent = t.librarySubtitle;
+            document.getElementById('export-text').textContent = t.exportText;
+            document.getElementById('clear-text').textContent = t.clearText;
+            document.getElementById('success-msg-title').textContent = t.successTitle;
+            document.getElementById('success-msg-sub').textContent = t.successSub;
+        }
+
+        document.getElementById('welcome-lang-en').onclick = () => switchLanguage('en');
+        document.getElementById('welcome-lang-ml').onclick = () => switchLanguage('ml');
+
+        function switchLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-toggle-btn').forEach(btn => btn.classList.remove('active-lang'));
+            event.currentTarget.classList.add('active-lang');
+            updateUILanguage();
+        }
+
+        function showSuccessMessage() {
+            const overlay = document.getElementById('success-overlay');
+            overlay.style.display = 'flex';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                navigateToPage(3);
+            }, 2000);
+        }
+
+        function loadAllProfiles() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                return data ? JSON.parse(data) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveAllProfiles(profiles) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
+        }
+
+        function saveCurrentBiodata() {
+            const name = document.getElementById('form-name').value.trim();
+            if (!name) {
+                alert(currentLang === 'ml' ? 'പേര് നൽകുക' : 'Please enter name');
+                return;
+            }
+            const newBiodata = {
+                id: Date.now().toString(),
+                name,
+                age: document.getElementById('form-age').value.trim(),
+                dob: document.getElementById('form-dob').value.trim(),
+                degree: document.getElementById('form-degree').value.trim(),
+                exp: document.getElementById('form-exp').value.trim(),
+                phone: document.getElementById('form-phone').value.trim(),
+                skills: document.getElementById('form-skills').value.trim().split(',').map(s => s.trim()).filter(s => s)
+            };
+            let profiles = loadAllProfiles();
+            profiles.unshift(newBiodata);
+            saveAllProfiles(profiles);
+            showSuccessMessage();
+        }
+
+        function formatDateForDisplay(dateStr) {
+            if (!dateStr) return '--';
+            const [y, m, d] = dateStr.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        function viewBiodataAndStore() {
+            const name = document.getElementById('form-name').value.trim() || "Full Name";
+            const age = document.getElementById('form-age').value.trim() || "--";
+            const dob = formatDateForDisplay(document.getElementById('form-dob').value);
+            const degree = document.getElementById('form-degree').value.trim() || (currentLang === 'ml' ? "വിദ്യാഭ്യാസ വിവരങ്ങൾ" : "Educational details");
+            const exp = document.getElementById('form-exp').value.trim() || (currentLang === 'ml' ? "പ്രവൃത്തി പരിചയം" : "Work experience");
+            const phone = document.getElementById('form-phone').value.trim() || "---";
+            const skillsRaw = document.getElementById('form-skills').value.trim();
+            const skillsArray = skillsRaw ? skillsRaw.split(',').map(s => s.trim()).filter(s => s) : [];
+            renderPreview(name, age, dob, degree, exp, phone, skillsArray);
+            navigateToPage(2);
+        }
+
+        function renderPreview(name, age, dob, degree, exp, phone, skillsArray) {
+            const container = document.getElementById('preview-card');
+            const noSkillsText = translations[currentLang].noSkills;
+            const skillsHtml = skillsArray.length ? skillsArray.map(s => `<span class="skill-tag-pro px-5 py-2.5 rounded-2xl text-sm font-medium uppercase tracking-wide text-[#F2E5C2]" style="background:linear-gradient(135deg,#16161F,#0E0E16);border:1px solid rgba(212,175,55,0.3)"><i class="fa-regular fa-gem text-[10px] mr-1 text-[#D4AF37]"></i> ${escapeHtml(s)}</span>`).join('') : `<span class="text-gray-400 text-sm italic">${noSkillsText}</span>`;
+            container.innerHTML = `
+                <div class="preview-header px-6 md:px-14 py-16 md:py-20 text-center">
+                    <div><i class="fa-solid fa-scroll fa-2x professional-gold opacity-80"></i></div>
+                    <h1 class="font-['Playfair_Display'] text-5xl md:text-7xl font-black text-white drop-shadow-lg">${escapeHtml(name)}</h1>
+                    <div class="golden-divider w-40 mx-auto my-5"></div>
+                    <p class="text-[#E8DDB5] text-sm tracking-[0.3em] uppercase">${currentLang === 'ml' ? 'പ്രൊഫഷണൽ ബയോഡാറ്റ' : 'Professional Biodata'}</p>
+                </div>
+                <div class="p-8 md:p-14 bg-gradient-to-b from-[#0E0E14] to-[#07070C]">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                        <div class="md:col-span-5 space-y-6">
+                            <div class="bg-[#0C0C12] border border-[#D4AF37]/20 rounded-3xl p-7">
+                                <h3 class="text-[#D4AF37] text-xs uppercase tracking-wider mb-4"><i class="fa-regular fa-id-card"></i> ${currentLang === 'ml' ? 'വ്യക്തി വിവരം' : 'Personal Details'}</h3>
+                                <div class="space-y-4"><p class="text-gray-400 text-xs">${currentLang === 'ml' ? 'വയസ്സ്' : 'AGE'}</p><p class="text-4xl font-light text-white">${escapeHtml(age)}</p></div>
+                                <div class="mt-4"><p class="text-gray-400 text-xs">${currentLang === 'ml' ? 'ജനന തീയതി' : 'DATE OF BIRTH'}</p><p class="text-xl text-[#E5D9B5]">${escapeHtml(dob)}</p></div>
+                            </div>
+                            <div class="bg-[#0C0C12] border border-[#D4AF37]/20 rounded-3xl p-7">
+                                <i class="fa-solid fa-phone-plus text-[#D4AF37] text-xl"></i>
+                                <p class="text-2xl font-mono text-[#F2E8CF] mt-3">${escapeHtml(phone)}</p>
+                            </div>
+                        </div>
+                        <div class="md:col-span-7 space-y-8">
+                            <div><div class="flex items-center gap-3 mb-4"><span class="w-1.5 h-8 bg-gradient-to-b from-[#D4AF37] to-[#F5E7B2] rounded-full"></span><h2 class="text-2xl font-bold text-white">${currentLang === 'ml' ? 'വിദ്യാഭ്യാസം' : 'Education'}</h2></div><div class="bg-[#0A0A10]/70 rounded-2xl p-6"><p class="text-gray-200 text-lg">${escapeHtml(degree)}</p></div></div>
+                            <div><div class="flex items-center gap-3 mb-4"><span class="w-1.5 h-8 bg-gradient-to-b from-[#D4AF37] to-[#E6C87E] rounded-full"></span><h2 class="text-2xl font-bold text-white">${currentLang === 'ml' ? 'പ്രവൃത്തി പരിചയം' : 'Experience'}</h2></div><div class="bg-[#0A0A10]/70 rounded-2xl p-6"><p class="text-gray-200 text-lg">${escapeHtml(exp)}</p></div></div>
+                            <div><h2 class="text-xl font-bold text-white mb-4"><i class="fa-regular fa-star text-[#D4AF37] mr-2"></i> ${currentLang === 'ml' ? 'പ്രധാന നൈപുണ്യങ്ങൾ' : 'Core Competencies'}</h2><div class="flex flex-wrap gap-3">${skillsHtml}</div></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStorageList() {
+            const profiles = loadAllProfiles();
+            const container = document.getElementById('storage-list');
+            const t = translations[currentLang];
+            if (profiles.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-20 text-gray-500"><i class="fa-regular fa-folder-open text-4xl mb-3"></i><p>${t.emptyLibrary}</p></div>`;
+                return;
+            }
+            container.innerHTML = profiles.map(profile => `
+                <div class="profile-card rounded-2xl p-5 border transition-all">
+                    <div class="flex justify-between items-start mb-3">
+                        <div><i class="fa-regular fa-id-card text-[#D4AF37] text-xl"></i></div>
+                        <div class="flex gap-2">
+                            <button onclick="editProfile('${profile.id}')" class="text-blue-400 hover:text-blue-300 text-sm" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                            <button onclick="deleteProfile('${profile.id}')" class="text-red-400 hover:text-red-300 text-sm" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">${escapeHtml(profile.name)}</h3>
+                    <p class="text-gray-400 text-sm mb-2"><i class="fa-regular fa-calendar"></i> ${profile.age || '—'} ${currentLang === 'ml' ? 'വയസ്സ്' : 'yrs'} | ${formatDateForDisplay(profile.dob)}</p>
+                    <p class="text-gray-300 text-sm line-clamp-2">${escapeHtml(profile.degree || (currentLang === 'ml' ? 'വിദ്യാഭ്യാസം ചേർത്തിട്ടില്ല' : 'No education'))}</p>
+                    <div class="mt-3 flex flex-wrap gap-1">
+                        ${(profile.skills || []).slice(0, 2).map(s => `<span class="text-[10px] bg-[#D4AF37]/20 px-2 py-1 rounded-full">${escapeHtml(s)}</span>`).join('')}
+                    </div>
+                    <button onclick="loadProfileToFormAndPreview('${profile.id}')" class="mt-4 w-full py-2 rounded-xl border border-[#D4AF37]/40 text-sm hover:bg-[#D4AF37]/20 transition">${currentLang === 'ml' ? 'ലോഡ് ചെയ്യുക' : 'Load & Preview'}</button>
+                </div>
+            `).join('');
+        }
+
+        function loadProfileToFormAndPreview(id) {
+            const profiles = loadAllProfiles();
+            const profile = profiles.find(p => p.id === id);
+            if (!profile) return;
+            document.getElementById('form-name').value = profile.name || '';
+            document.getElementById('form-age').value = profile.age || '';
+            document.getElementById('form-dob').value = profile.dob || '';
+            document.getElementById('form-degree').value = profile.degree || '';
+            document.getElementById('form-exp').value = profile.exp || '';
+            document.getElementById('form-phone').value = profile.phone || '';
+            document.getElementById('form-skills').value = (profile.skills || []).join(', ');
+            renderPreview(profile.name, profile.age, formatDateForDisplay(profile.dob), profile.degree, profile.exp, profile.phone, profile.skills || []);
+            navigateToPage(2);
+        }
+
+        function editProfile(id) {
+            loadProfileToFormAndPreview(id);
+            navigateToPage(1);
+        }
+
+        function deleteProfile(id) {
+            if (confirm(translations[currentLang].deleteConfirm)) {
+                let profiles = loadAllProfiles();
+                profiles = profiles.filter(p => p.id !== id);
+                saveAllProfiles(profiles);
+                renderStorageList();
+            }
+        }
+
+        function clearAllData() {
+            if (confirm(translations[currentLang].clearConfirm)) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderStorageList();
+            }
+        }
+
+        function exportAllData() {
+            const profiles = loadAllProfiles();
+            const dataStr = JSON.stringify(profiles, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `biodata_backup_${new Date().getTime()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>"]/g, (m) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[m]));
+        }
+
+        let currentPageNum = 0;
+        const pages = ['page0', 'page1', 'page2', 'page3'];
+
+        function navigateToPage(index) {
+            pages.forEach((pageId, i) => {
+                const page = document.getElementById(pageId);
+                if (i === index) page.classList.add('active-page');
+                else page.classList.remove('active-page');
+            });
+            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                if (i === index) dot.classList.add('active-nav');
+                else dot.classList.remove('active-nav');
+            });
+            currentPageNum = index;
+            if (index === 3) renderStorageList();
+            window.scrollTo(0, 0);
+        }
+
+        document.getElementById('welcome-btn').onclick = () => navigateToPage(1);
+        document.getElementById('save-btn').onclick = saveCurrentBiodata;
+        document.getElementById('preview-btn').onclick = viewBiodataAndStore;
+
+        document.querySelectorAll('.nav-dot').forEach((dot, idx) => {
+            dot.addEventListener('click', () => navigateToPage(idx));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateUILanguage();
+            renderStorageList();
+        });
+    </script>
+</body>
+</html>
